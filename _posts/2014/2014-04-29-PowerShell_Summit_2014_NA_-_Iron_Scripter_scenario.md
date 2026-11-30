@@ -32,7 +32,7 @@ You will be awarded 1-5 points in each of four categories: Presentation (formatt
 
 <b><u>Theme Ingredient</u></b> : <b>CIM</b>
 
-<table align="center" cellpadding="0" cellspacing="0" class="tr-caption-container" style="margin-left: auto; margin-right: auto; text-align: center;"><tbody><tr><td style="text-align: center;"><a href="{{ site.url }}/images/2014/20140429_PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/IMG_20140428_172326__1844839101__-1200x1600.webp" imageanchor="1" style="margin-left: auto; margin-right: auto;"><img alt="Screenshot from &quot;PowerShell Summit 2014 NA - Iron Scripter scenario&quot; (2)" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140429_PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/IMG_20140428_172326__1844839101__-1200x1600.webp" height="400" width="300" /></a></td></tr><tr><td class="tr-caption" style="text-align: center;"><b>Iron Scripter trophy</b> (created by <u>Rob Campbell</u>)</td></tr></tbody></table>
+<table align="center" cellpadding="0" cellspacing="0" class="tr-caption-container" style="margin-left: auto; margin-right: auto; text-align: center;"><tbody><tr><td style="text-align: center;"><a href="{{ site.url }}/images/2014/20140429_PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/IMG_20140428_172326__1844839101__-1200x1600.webp" imageanchor="1" style="margin-left: auto; margin-right: auto;"><img alt="Screenshot from &quot;PowerShell Summit 2014 NA - Iron Scripter scenario&quot; (2)" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140429_PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/IMG_20140428_172326__1844839101__-1200x1600-800.webp" height="400" width="300" /></a></td></tr><tr><td class="tr-caption" style="text-align: center;"><b>Iron Scripter trophy</b> (created by <u>Rob Campbell</u>)</td></tr></tbody></table>
 
 
 
@@ -57,7 +57,7 @@ Create the shortest on-liner possible that produces the following output as exac
 
 <div markdown="1" class="separator" style="clear: both; text-align: left;">Create a function that enables you to exactly reproduce this shell transcript. (It's OK if property values aren't the same on your computer)
 
-<a href="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0004.webp" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="SCAN0004" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0004.webp" height="640" width="390" /></a>
+<a href="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0004.webp" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="SCAN0004" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0004-800.webp" height="640" width="390" /></a>
 <a href="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0005.webp" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="SCAN0005" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/PowerShell_Summit_2014_NA_-_Iron_Scripter_scenario/SCAN0005.webp" height="640" width="456" /></a>
 
 
