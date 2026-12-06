@@ -101,7 +101,7 @@ ForEach-Object -Parallel <scriptblock>
 1..5 | Foreach-Object -Parallel {$_}
 ```
 
-![Terminal running 1..5 piped to Foreach-Object -Parallel and printing the numbers 1 to 5](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_001.png){: .align-center width="974" height="264"}
+![Terminal running 1..5 piped to Foreach-Object -Parallel and printing the numbers 1 to 5](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_001.png){: .align-center loading="lazy" width="974" height="264"}
 
 
 ```powershell
@@ -112,7 +112,7 @@ ForEach-Object -Parallel <scriptblock>
 
 Let's set a maximum of 20 threads and try to hit the limit.
 
-![Get-Runspace output, then a Foreach-Object -Parallel run with -ThrottleLimit 20 printing the runspace count for each item](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_002.png){: .align-center width="974" height="914"}
+![Get-Runspace output, then a Foreach-Object -Parallel run with -ThrottleLimit 20 printing the runspace count for each item](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_002.png){: .align-center loading="lazy" width="974" height="914"}
 
 
 We can also show the current Process ID, Thread ID and RunSpace ID by executing the following.
@@ -132,7 +132,7 @@ We can also show the current Process ID, Thread ID and RunSpace ID by executing 
 # so not always a good things to combine the two
 ```
 
-![Foreach-Object -Parallel output showing the PID, thread ID and runspace ID for each of 10 items](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_004.png){: .align-center width="974" height="524"}
+![Foreach-Object -Parallel output showing the PID, thread ID and runspace ID for each of 10 items](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_004.png){: .align-center loading="lazy" width="974" height="524"}
 
 ### Performance
 
@@ -154,7 +154,7 @@ Let's compare:
 
 As we can see `-Process` is actually faster in this scenario.
 
-![Measure-Command comparing Foreach-Object -Process (about 8.8 ms) with -Parallel using the default 5 threads (about 3337 ms) and -ThrottleLimit 20 (about 3528 ms)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_005.png){: .align-center width="1238" height="342"}
+![Measure-Command comparing Foreach-Object -Process (about 8.8 ms) with -Parallel using the default 5 threads (about 3337 ms) and -ThrottleLimit 20 (about 3528 ms)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_005.png){: .align-center loading="lazy" width="1238" height="342"}
 
 Now let's add a 1 second sleep to make the thread last a bit longer.
 
@@ -169,7 +169,7 @@ Now let's add a 1 second sleep to make the thread last a bit longer.
 
 Now we can see the benefits of using this parameter when some tasks can take longer.
 
-![Measure-Command with Start-Sleep -Seconds 1: -Process takes about 10015 ms, -Parallel with 5 threads about 2433 ms and with 10 threads about 1548 ms](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_006.png){: .align-center width="1238" height="394"}
+![Measure-Command with Start-Sleep -Seconds 1: -Process takes about 10015 ms, -Parallel with 5 threads about 2433 ms and with 10 threads about 1548 ms](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_006.png){: .align-center loading="lazy" width="1238" height="394"}
 
 ### Passing data to the runspaces
 
@@ -185,7 +185,7 @@ $Message = "Output:"
 } -ThrottleLimit 4
 ```
 
-![Foreach-Object -Parallel passing $Using:Message with -ThrottleLimit 4, printing Output: 1 to Output: 8](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_007.png){: .align-center width="974" height="498"}
+![Foreach-Object -Parallel passing $Using:Message with -ThrottleLimit 4, printing Output: 1 to Output: 8](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_007.png){: .align-center loading="lazy" width="974" height="498"}
 
 ### AsJob
 
@@ -200,7 +200,7 @@ $Message = "Output:"
 Receive-Job -Wait
 ```
 
-![Foreach-Object -Parallel with -AsJob piped to Receive-Job -Wait, printing Output: 1 to Output: 10](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_008.png){: .align-center width="974" height="498"}
+![Foreach-Object -Parallel with -AsJob piped to Receive-Job -Wait, printing Output: 1 to Output: 10](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_008.png){: .align-center loading="lazy" width="974" height="498"}
 
 ### Storing data from multiple runspaces
 
@@ -231,7 +231,7 @@ $threadSafeDictionary.Values
 $threadSafeDictionary["github"]
 ```
 
-![PowerShell filling a ConcurrentDictionary from parallel runspaces, then showing the stuff and github keys with their line numbers](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_011.png){: .align-center width="974" height="732"}
+![PowerShell filling a ConcurrentDictionary from parallel runspaces, then showing the stuff and github keys with their line numbers](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_011.png){: .align-center loading="lazy" width="974" height="732"}
 
 ### Set a timeout
 
@@ -244,7 +244,7 @@ You might want to set a "Time to live" limit in second(s) on each of your Runspa
 
 Here is the output if the time exceed the timeout specified
 
-![Foreach-Object -Parallel with -TimeoutSeconds 1 printing the error The pipeline has been stopped five times](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_012.png){: .align-center width="974" height="290"}
+![Foreach-Object -Parallel with -TimeoutSeconds 1 printing the error The pipeline has been stopped five times](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_012.png){: .align-center loading="lazy" width="974" height="290"}
 
 
 ## ErrorView 'ConciseView'
@@ -259,7 +259,7 @@ $ErrorView # ConciseView is default
 [Enum]::getvalues([System.Management.Automation.ErrorView])
 ```
 
-![$ErrorView showing ConciseView, then the list of ErrorView values: NormalView, CategoryView and ConciseView](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_015.png){: .align-center width="974" height="342"}
+![$ErrorView showing ConciseView, then the list of ErrorView values: NormalView, CategoryView and ConciseView](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_015.png){: .align-center loading="lazy" width="974" height="342"}
 
 
 We can compare the different ErrorViews available. You will probably be familiar with the `NormalView` which was used by default in previous PowerShell versions.
@@ -278,7 +278,7 @@ $ErrorView = 'ConciseView'
 Get-ChildItem -Path /fake
 ```
 
-![The same Get-ChildItem -Path /fake error shown with CategoryView, NormalView and ConciseView](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_016.png){: .align-center width="974" height="654"}
+![The same Get-ChildItem -Path /fake error shown with CategoryView, NormalView and ConciseView](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_016.png){: .align-center loading="lazy" width="974" height="654"}
 
 
 Another interesting thing to note in PowerShell 7 is the information showed when a Script generate an error with the `ConciseView`.
@@ -287,7 +287,7 @@ Another interesting thing to note in PowerShell 7 is the information showed when
 ./errortest.ps1
 ```
 
-![Running errortest.ps1 with ConciseView, showing the error with the script line number and the failing Get-ChildItem line](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_017.png){: .align-center width="974" height="342"}
+![Running errortest.ps1 with ConciseView, showing the error with the script line number and the failing Get-ChildItem line](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_017.png){: .align-center loading="lazy" width="974" height="342"}
 
 
 A new property `ErrorAccentColor` was also added to the `$host.PrivateData` object to control the Error message color (if you need to customize this for your terminal)
@@ -295,7 +295,7 @@ A new property `ErrorAccentColor` was also added to the `$host.PrivateData` obje
 ```powershell
 $Host.PrivateData.ErrorAccentColor = 'Magenta'
 ```
-![Running errortest.ps1 after setting $Host.PrivateData.ErrorAccentColor to Magenta](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_018.png){: .align-center width="974" height="342"}
+![Running errortest.ps1 after setting $Host.PrivateData.ErrorAccentColor to Magenta](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_018.png){: .align-center loading="lazy" width="974" height="342"}
 
 
 ## Get-Error
@@ -313,7 +313,7 @@ $Error[0] | Get-Error
 Get-Error -Newest 2
 ```
 
-![Get-Error output detailing the exception, category, target object and invocation information of the last error](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_019.webp){: .align-center width="1562" height="1356"}
+![Get-Error output detailing the exception, category, target object and invocation information of the last error](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_019.webp){: .align-center loading="lazy" width="1562" height="1356"}
 
 
 ## $ErrorActionPreference = 'Break'
@@ -325,7 +325,7 @@ $ErrorActionPreference = 'Break'
 Get-ChildItem -Path /fake
 ```
 
-![List of ErrorActionPreference values, then Get-ChildItem -Path /fake/ with $ErrorActionPreference set to Break, stopping at a DBG debug prompt](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_032.png){: .align-center width="974" height="498"}
+![List of ErrorActionPreference values, then Get-ChildItem -Path /fake/ with $ErrorActionPreference set to Break, stopping at a DBG debug prompt](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_032.png){: .align-center loading="lazy" width="974" height="498"}
 
 
 ## Null-Coalescing Operators
@@ -362,7 +362,7 @@ $x ?? 'x is null'
 (Get-Content ./stuff.txt -ea 0) ?? ((iwr 'http://lazywinadmin.com').content > ./stuff.txt)
 ```
 
-![Null-coalescing ?? examples A to D in PowerShell, including a posh-git install shown with -WhatIf](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_020.png){: .align-center width="974" height="628"}
+![Null-coalescing ?? examples A to D in PowerShell, including a posh-git install shown with -WhatIf](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_020.png){: .align-center loading="lazy" width="974" height="628"}
 
 
 ### Operator ??=
@@ -382,7 +382,7 @@ $x ??= 5
 $x # $x eq 5
 ```
 
-![The ??= operator: $x is $null, then $x ??= 5 assigns 5 to $x](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_021.png){: .align-center width="974" height="238"}
+![The ??= operator: $x is $null, then $x ??= 5 assigns 5 to $x](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_021.png){: .align-center loading="lazy" width="974" height="238"}
 
 
 ## Pipeline Chain Operators
@@ -397,9 +397,9 @@ These two new operators are leveraging `$LASTEXITCODE` and `$?` variables to kno
 
 As a reminder, here is the behavior of these 2 variables:
 
-![$LASTEXITCODE after running which terraform (0) and which docker (1)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_022.png){: .align-center width="974" height="316"}
+![$LASTEXITCODE after running which terraform (0) and which docker (1)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_022.png){: .align-center loading="lazy" width="974" height="316"}
 
-![$? after running which terraform (True) and which docker (False)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_023.png){: .align-center width="974" height="316"}
+![$? after running which terraform (True) and which docker (False)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_023.png){: .align-center loading="lazy" width="974" height="316"}
 
 Now let's see how to use the two new operators
 
@@ -424,7 +424,7 @@ install-module adsips -Force && import-module adsips -passthru
 sudo apt update && sudo apt upgrade
 ```
 
-![Pipeline chain operator && examples: Get-Process -id $PID && Second command, and install-module adsips && import-module adsips -passthru](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_024.png){: .align-center width="974" height="524"}
+![Pipeline chain operator && examples: Get-Process -id $PID && Second command, and install-module adsips && import-module adsips -passthru](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_024.png){: .align-center loading="lazy" width="974" height="524"}
 
 
 ### Operator ||
@@ -456,7 +456,7 @@ $ErrorActionPreference = 'Stop' # Default 'Continue'
 1/0 || "Wow something went wrong"
 ```
 
-![Pipeline chain operator examples A to D, including the double-pipe operator after Get-Content and iwr, and 1/0 with $ErrorActionPreference set to Continue and to Stop](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_026.png){: .align-center width="1130" height="680"}
+![Pipeline chain operator examples A to D, including the double-pipe operator after Get-Content and iwr, and 1/0 with $ErrorActionPreference set to Continue and to Stop](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_026.png){: .align-center loading="lazy" width="1130" height="680"}
 
 ## Ternary Operator
 
@@ -480,7 +480,7 @@ if((Get-Module -Name Adsips -listavailable)){
 (get-service myservice) ? (irm http://myservice) : (installmyservice.ps1;irm http://myservice)
 ```
 
-![Ternary operator example: (Get-Module -Name Adsips -ListAvailable) ? Already installed : (Install-Module ... -WhatIf)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_027.png){: .align-center width="1130" height="238"}
+![Ternary operator example: (Get-Module -Name Adsips -ListAvailable) ? Already installed : (Install-Module ... -WhatIf)](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_027.png){: .align-center loading="lazy" width="1130" height="238"}
 
 
 ## Skip HTTP Error with Web Cmdlets
@@ -499,14 +499,14 @@ Here is an example WITHOUT it
 # Querying a page that does not exist
 Invoke-WebRequest -uri 'http://lazywinadmin.com/fakepage'
 ```
-![Invoke-WebRequest on a page that does not exist, failing with an error and printing the Page Not Found response](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_029.png){: .align-center width="974" height="680"}
+![Invoke-WebRequest on a page that does not exist, failing with an error and printing the Page Not Found response](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_029.png){: .align-center loading="lazy" width="974" height="680"}
 
 Here is an example WITH `-SkipHttpErrorCheck`. As you can see the response is processed normally.
 
 ```powershell
 Invoke-RestMethod -uri 'http://lazywinadmin.com/fakepage' -SkipHttpErrorCheck
 ```
-![Request to a missing page with -SkipHttpErrorCheck, showing StatusCode 404 (NotFound) and the response content instead of an error](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_035.webp){: .align-center width="974" height="1122"}
+![Request to a missing page with -SkipHttpErrorCheck, showing StatusCode 404 (NotFound) and the response content instead of an error](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_035.webp){: .align-center loading="lazy" width="974" height="1122"}
 
 ### StatusCodeVariable
 
@@ -516,7 +516,7 @@ This parameter specifies a variable that's assigned a status code's integer valu
 $Output = Invoke-RestMethod -uri 'http://lazywinadmin.com/fakepage' -SkipHttpErrorCheck -StatusCodeVariable mystatuscode
 $mystatuscode # Contains the status code
 ```
-![Invoke-RestMethod with -StatusCodeVariable mystatuscode and -SkipHttpErrorCheck, then $mystatuscode showing 404](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_036.png){: .align-center width="974" height="238"}
+![Invoke-RestMethod with -StatusCodeVariable mystatuscode and -SkipHttpErrorCheck, then $mystatuscode showing 404](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_036.png){: .align-center loading="lazy" width="974" height="238"}
 
 ## Select-String Emphasis
 
@@ -533,7 +533,7 @@ Get-Childitem "$Files*.txt" |
     Select-String -Pattern 'powershell'
 ```
 
-![Select-String results with the matched word powershell highlighted in each line](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_013.webp){: .align-center width="974" height="862"}
+![Select-String results with the matched word powershell highlighted in each line](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_013.webp){: .align-center loading="lazy" width="974" height="862"}
 
 ### Emphasis pattern with regex
 
@@ -545,7 +545,7 @@ $Files = "~\code\Presentations\20200310-PowerShell7-whats_new\"
 Get-Childitem "$Files*.txt" |
     Select-String -Pattern 'github\w+'
 ```
-![Select-String with the regex pattern github\w+ highlighting each match](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_014.webp){: .align-center width="974" height="862"}
+![Select-String with the regex pattern github\w+ highlighting each match](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_014.webp){: .align-center loading="lazy" width="974" height="862"}
 
 
 ## Split Negative max-substring
@@ -562,7 +562,7 @@ $c = "Mercury,Venus,Earth,Mars,Jupiter,Saturn,Uranus,Neptune"
 $c -split ",", -5
 ```
 
-![Splitting a comma-separated list of planets with -split and a max-substrings value of 5 and of -5](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_030.png){: .align-center width="974" height="498"}
+![Splitting a comma-separated list of planets with -split and a max-substrings value of 5 and of -5](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_030.png){: .align-center loading="lazy" width="974" height="498"}
 
 
 ## New Version Notification
@@ -573,7 +573,7 @@ You can however configure this using the `$Env:POWERSHELL_UPDATECHECK` variable.
 
 Here is the feature in action by launching PowerShell 7 RC3 installed on my machine.
 
-![pwsh-preview starting PowerShell 7.0.0-rc.3 with a notice that the stable release v7.0.0 is available](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_028.png){: .align-center width="1130" height="394"}
+![pwsh-preview starting PowerShell 7.0.0-rc.3 with a notice that the stable release v7.0.0 is available](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_028.png){: .align-center loading="lazy" width="1130" height="394"}
 
 ## Windows OS features
 
@@ -616,7 +616,7 @@ $myobjects = @(
 $myobjects | Group-Object -Property Capitonym -AsHashTable -CaseSensitive
 ```
 
-![Group-Object -AsHashTable -CaseSensitive on objects with the Capitonym values lazy and Lazy, giving two separate keys](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_034.png){: .align-center width="974" height="472"}
+![Group-Object -AsHashTable -CaseSensitive on objects with the Capitonym values lazy and Lazy, giving two separate keys](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_034.png){: .align-center loading="lazy" width="974" height="472"}
 
 
 ### PowerShell Jobs
@@ -640,7 +640,7 @@ Start-job -ScriptBlock {"Hey"} -PSVersion 5.1 |Receive-Job -Wait
 Get-History
 ```
 
-![Get-History output listing the commands run so far with their durations](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_033.png){: .align-center width="974" height="394"}
+![Get-History output listing the commands run so far with their durations](/images/2020/2020-03-23-powershell7_whatsnew/Terminal_033.png){: .align-center loading="lazy" width="974" height="394"}
 
 
 ## Resources
