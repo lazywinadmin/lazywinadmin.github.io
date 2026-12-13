@@ -168,3 +168,8 @@ The code is available [on Github](https://github.com/lazywinadmin/terraform/tree
 - [Terraform -  Authenticating to Azure](https://www.terraform.io/docs/providers/azurerm/index.html#authenticating-to-azure)
 - [Terraform -  azurerm_automation_module resource](https://www.terraform.io/docs/providers/azurerm/r/automation_module.html)
 - [Microsoft - Management API - Automation/Module](https://docs.microsoft.com/en-us/rest/api/automation/module/createorupdate#contentlink)
+
+## Related posts
+
+- [PowerShell/Azure - Update App Service Access Restriction IP Rules]({% post_url 2020/2020-07-05-azure_appservice_restrictions_iprules %})
+- [Host a remote MCP server on Azure Container Apps for Microsoft Foundry agents]({% post_url 2026/2026-09-15-azure-mcp-remote-aca-foundry %})

@@ -180,4 +180,10 @@ Update-Help -Verbose -Force
 
 <a href="{{ site.url }}/images/2013/20131026_PowerShell_4.0_is_now_available/updatehelp__843266470__-960x409.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="updatehelp" loading="lazy" decoding="async" border="0" height="272" src="{{ site.url }}/images/2013/20131026_PowerShell_4.0_is_now_available/updatehelp__1562408430__-640x273.png" width="640" /></a>
 
+## Related posts
 
+- [What's New in Windows PowerShell 4.0]({% post_url 2013/2013-06-26-What's_New_in_Windows_PowerShell_4.0 %})
+- [PowerShell - PowerShell v5 "Preview" available]({% post_url 2014/2014-04-06-PowerShell_-_PowerShell_v5_Preview_available %})
+- [Windows Management Framework (WMF) 5.0 RTM released (again)]({% post_url 2016/2016-02-24-Windows_Management_Framework_(WMF)_5.0_RTM_released_(again) %})
+- [PowerShell 10th Anniversary - Open Source / Running on Linux and Mac OS X]({% post_url 2016/2016-08-18-PowerShell_10th_Anniversary_-_Open_Source__Running_on_Linux_and_Mac_OS_X %})
+- [PowerShell 7 - What's new ?]({% post_url 2020/2020-03-23-powershell7_whatsnew %})

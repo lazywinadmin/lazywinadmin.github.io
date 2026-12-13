@@ -97,3 +97,8 @@ Script in action:
 
 * [Microsoft Docs - Azure App Service access restrictions](https://docs.microsoft.com/en-us/azure/app-service/app-service-ip-restrictions)
 * [Microsoft Docs - Azure Web Application Firewall on Azure Application Gateway](https://docs.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview)
+
+## Related posts
+
+- [Terraform - Uploading a local PowerShell module to an Azure Automation account]({% post_url 2020/2020-08-02-terraform_azure-automationacc_psmoduleupload %})
+- [Host a remote MCP server on Azure Container Apps for Microsoft Foundry agents]({% post_url 2026/2026-09-15-azure-mcp-remote-aca-foundry %})

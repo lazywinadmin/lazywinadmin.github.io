@@ -76,3 +76,10 @@ The PowerShell Team previously released WMF 5.0 RTM two months ago but it was pu
 
 <img alt="WMF5RTM 01" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2016/20160224_Windows_Management_Framework_(WMF)_5.0_RTM_released_(again)/WMF5RTM_01__1094346790__-844x349.jpg" width="844" height="349"  />
 
+## Related posts
+
+- [What's New in Windows PowerShell 4.0]({% post_url 2013/2013-06-26-What's_New_in_Windows_PowerShell_4.0 %})
+- [PowerShell 4.0 is now available]({% post_url 2013/2013-10-26-PowerShell_4.0_is_now_available %})
+- [PowerShell - PowerShell v5 "Preview" available]({% post_url 2014/2014-04-06-PowerShell_-_PowerShell_v5_Preview_available %})
+- [PowerShell 10th Anniversary - Open Source / Running on Linux and Mac OS X]({% post_url 2016/2016-08-18-PowerShell_10th_Anniversary_-_Open_Source__Running_on_Linux_and_Mac_OS_X %})
+- [PowerShell 7 - What's new ?]({% post_url 2020/2020-03-23-powershell7_whatsnew %})

@@ -654,3 +654,11 @@ Get-History
 - [Using thread safe variable references](https://docs.microsoft.com/en-us/dotnet/standard/collections/thread-safe/)
 - [PowerShell 7 - New JSON Cmdlets](https://powershell.anovelidea.org/powershell/ps7now-changes-to-json-cmdlets/)
 - [PowerShell 7 for Programmers](https://colincogle.name/blog/2019-12-22-powershell-7-for-programmers.html)
+
+## Related posts
+
+- [What's New in Windows PowerShell 4.0]({% post_url 2013/2013-06-26-What's_New_in_Windows_PowerShell_4.0 %})
+- [PowerShell 4.0 is now available]({% post_url 2013/2013-10-26-PowerShell_4.0_is_now_available %})
+- [PowerShell - PowerShell v5 "Preview" available]({% post_url 2014/2014-04-06-PowerShell_-_PowerShell_v5_Preview_available %})
+- [Windows Management Framework (WMF) 5.0 RTM released (again)]({% post_url 2016/2016-02-24-Windows_Management_Framework_(WMF)_5.0_RTM_released_(again) %})
+- [PowerShell 10th Anniversary - Open Source / Running on Linux and Mac OS X]({% post_url 2016/2016-08-18-PowerShell_10th_Anniversary_-_Open_Source__Running_on_Linux_and_Mac_OS_X %})
