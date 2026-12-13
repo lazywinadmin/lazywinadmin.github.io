@@ -162,3 +162,7 @@ azd down
 
 This was the warm-up: public remote MCP + Foundry MI. The natural follow-ups on this blog are private-network MCP, and packing Foundry into an **AI Landing Zone** with Terraform BYOR for Key Vault / Storage / Cosmos / AI Search.
 
+## Related posts
+
+- [PowerShell/Azure - Update App Service Access Restriction IP Rules]({% post_url 2020/2020-07-05-azure_appservice_restrictions_iprules %})
+- [Terraform - Uploading a local PowerShell module to an Azure Automation account]({% post_url 2020/2020-08-02-terraform_azure-automationacc_psmoduleupload %})

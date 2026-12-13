@@ -141,3 +141,10 @@ BackupMVP_Year2017-20180122_215512.json
 ```
 
 Hope you enjoyed this article !
+
+## Related posts
+
+- [MVP PowerShell module]({% post_url 2017/2017-05-04-MVP_Module %})
+- [MVP Module - Adding multiple contributions]({% post_url 2018/2018-01-23-MVPModule-AddingMyContributions %})
+- [Using the MVP PowerShell module (video)]({% post_url 2019/2019-03-26-using_the_mvp_powershell_module %})
+- [Retrieving Youtube video information from Google APIs using PowerShell]({% post_url 2019/2019-04-10-retrieving_youtube_videos_information_with_powershell %})

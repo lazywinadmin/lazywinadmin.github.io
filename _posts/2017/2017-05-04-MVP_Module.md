@@ -266,5 +266,9 @@ Would love contributors, suggestions, feedback, and other help! Feel free to ope
 
 A more detailed documentation is available on the Github Repository in the README.md  [https://github.com/lazywinadmin/MVP/blob/master/README.md](https://github.com/lazywinadmin/MVP/blob/master/README.md)
 
+## Related posts
 
-
+- [MVP Module - Backing up all your contributions]({% post_url 2018/2018-01-22-MVPModule-BackupMyEntries %})
+- [MVP Module - Adding multiple contributions]({% post_url 2018/2018-01-23-MVPModule-AddingMyContributions %})
+- [Using the MVP PowerShell module (video)]({% post_url 2019/2019-03-26-using_the_mvp_powershell_module %})
+- [Retrieving Youtube video information from Google APIs using PowerShell]({% post_url 2019/2019-04-10-retrieving_youtube_videos_information_with_powershell %})

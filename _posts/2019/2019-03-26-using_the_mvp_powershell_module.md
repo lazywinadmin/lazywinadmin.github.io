@@ -65,3 +65,10 @@ You'll find more information about this module here:
 * [P0w3rsh3ll (Emin Atac) - First release of MVP PowerShell module](https://p0w3rsh3ll.wordpress.com/2017/05/05/first-release-of-mvp-powershell-module/)
 * [Microsoft MVP Award program blog](https://blogs.msdn.microsoft.com/mvpawardprogram/2018/01/29/powershell-module/)
 * [Automating the submission of WordPress Blog Posts to your Microsoft MVP Community Activities Profile using PowerShell](https://blog.darrenjrobinson.com/automating-the-submission-of-wordpress-blog-posts-to-your-microsoft-mvp-community-activities-profile-using-powershell/)
+
+## Related posts
+
+- [MVP PowerShell module]({% post_url 2017/2017-05-04-MVP_Module %})
+- [MVP Module - Backing up all your contributions]({% post_url 2018/2018-01-22-MVPModule-BackupMyEntries %})
+- [MVP Module - Adding multiple contributions]({% post_url 2018/2018-01-23-MVPModule-AddingMyContributions %})
+- [Retrieving Youtube video information from Google APIs using PowerShell]({% post_url 2019/2019-04-10-retrieving_youtube_videos_information_with_powershell %})
