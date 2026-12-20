@@ -14,6 +14,18 @@ classes: wide
 
 Here is a very neat script written by Derek Mangrum that can generate new passwords based on your parameters
 
+{% capture pwdupdate %}
+**Update 2026/12:** The script below uses `System.Random`, which is not a cryptographically secure random number generator and should not be used to generate passwords. The script is unchanged. On PowerShell 7, use `[System.Security.Cryptography.RandomNumberGenerator]::GetInt32()`, which returns a cryptographically strong random integer between 0 (inclusive) and the exclusive upper bound you pass, to pick characters from the character set.
+{% endcapture %}
+{{pwdupdate}}{: .notice--info}
+
+For example, to pick one random character:
+
+```powershell
+$chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'
+$chars[[System.Security.Cryptography.RandomNumberGenerator]::GetInt32($chars.Length)]
+```
+
 
 ## Script
 
@@ -64,7 +76,7 @@ function New-Password
             Write-Host ' -lowerCase    : include all lower case letters'
             Write-Host ' -upperCase    : include all upper case letters'
             Write-Host ' -numbers      : include 0-9'
-            Write-Host ' -specialChars : include the following- !@#$%^&amp;*()_+-={}[]<>'
+            Write-Host ' -specialChars : include the following- !@#$%^&*()_+-={}[]<>'
             Write-Host ''
             Write-Host 'REQUIREMENTS:'
             Write-Host ' You must provide the -length (four or greater) and at least one character switch'
@@ -122,7 +134,7 @@ function New-Password
             $lCase = 'abcdefghijklmnopqrstuvwxyz'
             $uCase = $lCase.ToUpper()
             $nums = '1234567890'
-            $specChars = '!@#$%^&amp;*()_+-={}[]<>'
+            $specChars = '!@#$%^&*()_+-={}[]<>'
         }
     }
     
