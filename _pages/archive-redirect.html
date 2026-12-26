@@ -1,0 +1,20 @@
+---
+# Redirect for /archive/, which the theme's no-JS search fallback
+# ("Browse all posts") links to. The archive page lives at /archive.html.
+layout: null
+permalink: /archive/
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Archive - LazyWinAdmin</title>
+    <meta http-equiv="refresh" content="0; url={{ '/archive.html' | relative_url }}">
+    <link rel="canonical" href="{{ '/archive.html' | absolute_url }}">
+    <meta name="robots" content="noindex">
+  </head>
+  <body data-pagefind-ignore>
+    <p>This page has moved to <a href="{{ '/archive.html' | relative_url }}">the archive</a>.</p>
+  </body>
+</html>
