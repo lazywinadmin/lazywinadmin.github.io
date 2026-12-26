@@ -259,3 +259,10 @@ Foreach-Object -Process {
     -AnnualReach $views.items.statistics.viewCount
 }
 ```
+
+## Related posts
+
+- [MVP PowerShell module]({% post_url 2017/2017-05-04-MVP_Module %})
+- [MVP Module - Backing up all your contributions]({% post_url 2018/2018-01-22-MVPModule-BackupMyEntries %})
+- [MVP Module - Adding multiple contributions]({% post_url 2018/2018-01-23-MVPModule-AddingMyContributions %})
+- [Using the MVP PowerShell module (video)]({% post_url 2019/2019-03-26-using_the_mvp_powershell_module %})

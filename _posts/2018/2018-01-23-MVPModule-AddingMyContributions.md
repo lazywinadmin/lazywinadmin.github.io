@@ -161,3 +161,10 @@ This should give you the following output:
 Here is the result on the Microsoft MVP website:
 
 ![Microsoft MVP portal Edit community activities list showing the new Blog Site Posts entries for PowerShell, Test2 to Test10](/images/2018/2018-01-23-MVPModule-AddingMyContributions/MVP-AddContributions07.jpg){: .align-center loading="lazy" decoding="async" width="696" height="630"}
+
+## Related posts
+
+- [MVP PowerShell module]({% post_url 2017/2017-05-04-MVP_Module %})
+- [MVP Module - Backing up all your contributions]({% post_url 2018/2018-01-22-MVPModule-BackupMyEntries %})
+- [Using the MVP PowerShell module (video)]({% post_url 2019/2019-03-26-using_the_mvp_powershell_module %})
+- [Retrieving Youtube video information from Google APIs using PowerShell]({% post_url 2019/2019-04-10-retrieving_youtube_videos_information_with_powershell %})
