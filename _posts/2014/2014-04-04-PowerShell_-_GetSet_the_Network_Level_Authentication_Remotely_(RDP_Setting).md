@@ -186,7 +186,7 @@ Invoke-CimMethod -MethodName SetUserAuthenticationRequired -Arguments @{ UserAut
 
 The <a href="http://msdn.microsoft.com/en-us/library/aa383441%28v=vs.85%29.aspx" target="_blank">MSDN page</a> of this method show us how to use it:
 
-<a href="{{ site.url }}/images/2014/20140404_PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/2014-04-04_20-01-37__1265536478__-970x905.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="Image 13 from the post &quot;PowerShell - Get/Set the Network Level Authentication Remotely (RDP Setting)&quot;" loading="lazy" decoding="async" border="0" height="298" src="{{ site.url }}/images/2014/20140404_PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/2014-04-04_20-01-37__238174237__-970x905.png" width="320" /></a>
+<a href="{{ site.url }}/images/2014/20140404_PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/2014-04-04_20-01-37__1265536478__-970x905.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="Image 13 from the post &quot;PowerShell - Get/Set the Network Level Authentication Remotely (RDP Setting)&quot;" loading="lazy" decoding="async" border="0" height="298" src="{{ site.url }}/images/2014/20140404_PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/2014-04-04_20-01-37__238174237__-970x905-800.webp" width="320" /></a>
 
 ## Download
 

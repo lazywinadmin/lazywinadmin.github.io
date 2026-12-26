@@ -25,6 +25,6 @@ The Summit agenda is available to view at: <a href="https://web.archive.org/web/
 
 Registration is now open via <a href="https://web.archive.org/web/20140726154019/http://eventmgr.azurewebsites.net/event/home/PSEU14">eventmgr.azurewebsites.net/event/home/PSEU14</a>
 
-<a href="{{ site.url }}/images/2014/20140812_PowerShell_Summit_2014_Europe_(English)/KeizersgrachtReguliersgrachtAmsterdam__572490669__-1600x1066.webp" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="KeizersgrachtReguliersgrachtAmsterdam" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140812_PowerShell_Summit_2014_Europe_(English)/KeizersgrachtReguliersgrachtAmsterdam__572490669__-1600x1066.webp" height="213" width="320" /></a>
+<a href="{{ site.url }}/images/2014/20140812_PowerShell_Summit_2014_Europe_(English)/KeizersgrachtReguliersgrachtAmsterdam__572490669__-1600x1066.webp" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="KeizersgrachtReguliersgrachtAmsterdam" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140812_PowerShell_Summit_2014_Europe_(English)/KeizersgrachtReguliersgrachtAmsterdam__572490669__-1600x1066-800.webp" height="213" width="320" /></a>
 
 

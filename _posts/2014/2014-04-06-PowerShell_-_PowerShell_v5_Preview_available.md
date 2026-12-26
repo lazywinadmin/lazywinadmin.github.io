@@ -111,7 +111,7 @@ Cmdlet          Uninstall-Package                                  OneGet
 The packages available in this module are the ones from Chocolatey repository.
 <a href="https://community.chocolatey.org/packages">https://community.chocolatey.org/packages</a>
 
-<a href="{{ site.url }}/images/2014/20140406_PowerShell_-_PowerShell_v5_Preview_available/2014-04-04_21-55-52__1628079001__-1024x1034.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="Screenshot from &quot;PowerShell - PowerShell v5 'Preview' available&quot; (4)" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140406_PowerShell_-_PowerShell_v5_Preview_available/2014-04-04_21-55-52__1628079001__-1024x1034.png" height="400" width="395" /></a>
+<a href="{{ site.url }}/images/2014/20140406_PowerShell_-_PowerShell_v5_Preview_available/2014-04-04_21-55-52__1628079001__-1024x1034.png" imageanchor="1" style="margin-left: 1em; margin-right: 1em;"><img alt="Screenshot from &quot;PowerShell - PowerShell v5 'Preview' available&quot; (4)" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140406_PowerShell_-_PowerShell_v5_Preview_available/2014-04-04_21-55-52__1628079001__-1024x1034-800.webp" height="400" width="395" /></a>
 There is no documentation so far. But some PowerShellers out there already found a way to define their own repository. <a class="g-profile" href="https://plus.google.com/100797865397105871021" target="_blank">+Boe Prox</a>and<a class="g-profile" href="https://plus.google.com/116113824901529664420" target="_blank">+Eric Courville</a>are already working on that :-) ! Can't wait to see what they come with.
 
 
