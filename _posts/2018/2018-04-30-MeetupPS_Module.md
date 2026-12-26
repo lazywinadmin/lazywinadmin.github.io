@@ -29,7 +29,7 @@ I recently released a PowerShell module called MeetupPS. This module is a wrappe
 * Get Meetup events for a specific group (past and upcoming)
 * Create events
 
-![Meetup logo: the word Meetup in white script on a red circle](/images/2018/2018-04-30-MeetupPS_Module/Meetup3.png){: .align-center .align-left width="256" height="256"}
+![Meetup logo: the word Meetup in white script on a red circle](/images/2018/2018-04-30-MeetupPS_Module/Meetup3.png){: .align-center .align-left loading="lazy" width="256" height="256"}
 
 The initial reason behind the creation of this module is that I needed to gather the list of all the meetings from the last year (Title, link, attendees) and needed to submit them to the MVP Portal [using the MVP Module](/2017/05/MVP_Module.html). A long process if you do this manually.
 
@@ -143,11 +143,11 @@ New-MeetupEvent `
     -PublishStatus draft
 ```
 
-![New-MeetupEvent running in PowerShell to create a draft event, followed by the properties of the created event](/images/2018/2018-04-30-MeetupPS_Module/MeetupPS-New-MeetupEvent01.png){: .full width="919" height="609"}
+![New-MeetupEvent running in PowerShell to create a draft event, followed by the properties of the created event](/images/2018/2018-04-30-MeetupPS_Module/MeetupPS-New-MeetupEvent01.png){: .full loading="lazy" width="919" height="609"}
 
 Here is the event created in Meetup
 
-![Meetup group page, Drafts tab, showing the draft event New Event from MeetupPS](/images/2018/2018-04-30-MeetupPS_Module/MeetupPS-New-MeetupEvent02.png){: .full width="1184" height="498"}
+![Meetup group page, Drafts tab, showing the draft event New Event from MeetupPS](/images/2018/2018-04-30-MeetupPS_Module/MeetupPS-New-MeetupEvent02.png){: .full loading="lazy" width="1184" height="498"}
 
 <a name="APIPermissionScopes"/>
 

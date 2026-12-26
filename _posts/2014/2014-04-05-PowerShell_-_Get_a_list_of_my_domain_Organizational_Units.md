@@ -42,7 +42,7 @@ Import-Module -Name ActiveDirectory
 Get-Command -Module ActiveDirectory -Name *OrganizationalUnit*
 ```
 
-![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-04_21-39-53__683241467__-691x426.png){: width="691" height="426"}
+![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-04_21-39-53__683241467__-691x426.png){: loading="lazy" width="691" height="426"}
 
 ## Get-ADOrganizationalUnit
 
@@ -148,7 +148,7 @@ The `Get-ADObject` cmdlet gets an Active Directory object or performs a search t
 Get-ADObject -Filter { ObjectClass -eq 'organizationalunit' }
 ```
 
-![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-04_22-45-52__806703649__-692x442.png){: width="692" height="442"}
+![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-04_22-45-52__806703649__-692x442.png){: loading="lazy" width="692" height="442"}
 
 ```powershell
 # Get Organizational Unit objects
@@ -188,4 +188,4 @@ $info.PropertiesToLoad.AddRange("CanonicalName")
 $info.findall().properties.canonicalname
 ```
 
-![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-05_0-01-25__875077715__-692x346.png){: width="692" height="346"}
+![Get_a_list_of_my_domain_Organizational_Units]({{ site.url }}{{ site.baseurl }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/2014-04-05_0-01-25__875077715__-692x346.png){: loading="lazy" width="692" height="346"}

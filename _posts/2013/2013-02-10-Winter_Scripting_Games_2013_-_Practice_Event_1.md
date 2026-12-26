@@ -12,7 +12,7 @@ published: true
 comments: true
 ---
 
-![The Scripting Games logo: a PowerShell icon inside a laurel wreath](/images/2013/20130430_Scripting_Games_2013_-_Advanced_Event_1_-_An_Archival_Atrocity/PowerShell-Scripting-Games-Logo__1155158921__-171x200.png){: .align-left width="171" height="200"}
+![The Scripting Games logo: a PowerShell icon inside a laurel wreath](/images/2013/20130430_Scripting_Games_2013_-_Advanced_Event_1_-_An_Archival_Atrocity/PowerShell-Scripting-Games-Logo__1155158921__-171x200.png){: .align-left loading="lazy" width="171" height="200"}
 The Winter Scripting Games 2013 started last week with the first practice event.
 
 Unfortunately for me, I was not able to post my script on time. The first Practice event was due on the Tuesday, 5th of February... 11:59 PM GMT! I assume I had until midnight my time..... (My timezone is East GMT-5) 😆

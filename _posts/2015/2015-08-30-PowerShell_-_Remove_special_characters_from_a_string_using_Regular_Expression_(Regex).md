@@ -14,7 +14,7 @@ comments: true
 toc: true
 toc_label: "Table of Content"
 ---
-![Screenshot from "PowerShell - Remove special characters from a string using Regular Expression (Regex)" (1)](/images/2015/20150830_PowerShell_-_Remove_special_characters_from_a_string_using_Regular_Expression/01.png){: .align-left width="106" height="122"}
+![Screenshot from "PowerShell - Remove special characters from a string using Regular Expression (Regex)" (1)](/images/2015/20150830_PowerShell_-_Remove_special_characters_from_a_string_using_Regular_Expression/01.png){: .align-left loading="lazy" width="106" height="122"}
 Some more string manipulations! Today I'd like to remove the special characters and only keep alphanumeric characters using Regular Expression (Regex).
 
 You might be interested to check a previous article where I showed how to remove diacritics (accents) from some strings, see here: <a href="{{ site.url }}/2015/05/powershell-remove-diacritics-accents.html">{{ site.url }}/2015/05/powershell-remove-diacritics-accents.html</a>
