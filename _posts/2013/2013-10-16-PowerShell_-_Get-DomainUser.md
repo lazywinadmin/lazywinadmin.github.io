@@ -209,7 +209,7 @@ Finally, I use the ampersand symbol '<b>&amp;</b>' symbol at the start. The whol
 
 
 ```powershell
-PS C:\> ([adsisearcher]"(&amp;(objectCategory=person)(objectClass=User)(displayname=*jonatha
+PS C:\> ([adsisearcher]"(&(objectCategory=person)(objectClass=User)(displayname=*jonatha
 n*))").FindAll()
 ```
 
@@ -227,7 +227,7 @@ Now we just have to select the properties we want:
 
 
 ```powershell
-PS C:\> ([adsisearcher]"(&amp;(objectClass=person)(objectClass=user)(displayname=*jonathan*)
+PS C:\> ([adsisearcher]"(&(objectClass=person)(objectClass=user)(displayname=*jonathan*)
 )").FindAll().properties | Select-Object -first 1
 ```
 

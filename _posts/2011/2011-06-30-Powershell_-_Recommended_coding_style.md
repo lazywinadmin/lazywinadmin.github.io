@@ -44,7 +44,7 @@ function Get-Widget
         [alias("Path")]
         [string[]]$Name,
 
-        # Provide &amp; document defaults for optional params whenever possible.
+        # Provide & document defaults for optional params whenever possible.
         [parameter(Position=1)]
         [int]$Minimum = 0,
 
@@ -58,7 +58,7 @@ function Get-Widget
         [switch]$All,
     )
 
-    # The three main function blocks use this format if &amp; only if they are short one-liners    
+    # The three main function blocks use this format if & only if they are short one-liners    
     begin { $buf = new-list string }
 
     # Otherwise they use spacing comparable to a C# method

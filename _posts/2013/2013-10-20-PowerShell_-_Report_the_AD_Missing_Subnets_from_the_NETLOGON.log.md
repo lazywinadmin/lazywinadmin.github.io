@@ -114,10 +114,10 @@ This will generate the report inserted at the beginning of this article.
 
 ```powershell
 [Parameter(Mandatory=$true,HelpMessage="You must specify the Sender Email Address")]
-[ValidatePattern("[a-z0-9!#\$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#\$%&amp;'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")]
+[ValidatePattern("[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")]
 [String]$EmailFrom,
 [Parameter(Mandatory=$true,HelpMessage="You must specify the Destination Email Address")]
-[ValidatePattern("[a-z0-9!#\$%&amp;'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#\$%&amp;'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")]
+[ValidatePattern("[a-z0-9!#\$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#\$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?")]
 [String[]]$EmailTo,
 ```
 
