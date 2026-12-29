@@ -10,7 +10,7 @@ published: true
 comments: true
 author_profile: false
 header:
-  image: images/headers/Code01_1920x500.jpg
+  image: images/headers/Code01_1920x500.webp
   caption: ""
   teaserlogo: images/2017/2017-03-29-RegisterPowerShellv2session/coding.png
 ---

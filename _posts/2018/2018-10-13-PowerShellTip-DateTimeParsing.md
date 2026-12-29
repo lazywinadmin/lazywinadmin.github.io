@@ -14,7 +14,7 @@ author_profile: false
 header:
   teaserlogo:
   teaser: ''
-  image: images/headers/Code01_1920x500.jpg
+  image: images/headers/Code01_1920x500.webp
   caption:
 gallery:
 

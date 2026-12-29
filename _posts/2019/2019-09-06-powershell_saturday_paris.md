@@ -14,7 +14,7 @@ author_profile: false
 header:
   teaserlogo:
   teaser: ''
-  image: images/headers/france02_1436x500.jpg
+  image: images/headers/france02_1436x500.webp
   caption: ''
 gallery:
   - image_path: ''

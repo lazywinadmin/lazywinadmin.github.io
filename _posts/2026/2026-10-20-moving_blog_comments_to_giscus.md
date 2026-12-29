@@ -13,7 +13,7 @@ comments: true
 header:
   teaserlogo:
   teaser: ''
-  image: images/headers/mountain01_1920x500.jpg
+  image: images/headers/mountain01_1920x500.webp
   caption:
 toc: true
 toc_label: "Table of content"
