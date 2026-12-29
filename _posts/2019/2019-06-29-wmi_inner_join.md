@@ -11,7 +11,7 @@ published: true
 header:
   teaserlogo:
   teaser: ''
-  image: images/headers/Code04_1920x500.jpg
+  image: images/headers/Code04_1920x500.webp
   caption: 'unsplash.com'
 gallery:
   - image_path: ''
