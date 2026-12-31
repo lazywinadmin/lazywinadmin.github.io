@@ -6,7 +6,7 @@ Blog of Francois-Xavier Cat @lazywinadmin. This focus on Automation and Orchestr
 
 ## Contributing
 
-Found a typo in the documentation or interested in [fixing a bug](https://github.com/lazywinadmin/minimal-mistakes/issues)? Then by all means [submit an issue](https://github.com/lazywinadmin/minimal-mistakes/issues/new) or [pull request](https://help.github.com/articles/using-pull-requests/). If this is your first pull request, it may be helpful to read up on the [GitHub Flow](https://guides.github.com/introduction/flow/) first.
+Found a typo or other problem in a blog post? Posts live in `_posts/`. Then by all means [submit an issue](https://github.com/lazywinadmin/lazywinadmin.github.io/issues/new) or a [pull request](https://help.github.com/articles/using-pull-requests/). You can also browse [existing issues](https://github.com/lazywinadmin/lazywinadmin.github.io/issues). If this is your first pull request, it may be helpful to read up on the [GitHub Flow](https://guides.github.com/introduction/flow/) first.
 
 For help with using the theme or general Jekyll support questions, please use the [Jekyll Talk forums](https://talk.jekyllrb.com/).
 
@@ -18,7 +18,7 @@ When submitting a pull request:
 2. Create a branch off of `master` and give it a meaningful name (e.g. `my-awesome-new-feature`).
 3. Open a pull request on GitHub and describe the feature or fix.
 
-Theme documentation and demo pages can be found in the [`/docs`](docs) if submitting improvements, typo corrections, etc.
+For theme questions, see the official [Minimal Mistakes documentation](https://mmistakes.github.io/minimal-mistakes/docs/quick-start-guide/).
 
 ---
 
