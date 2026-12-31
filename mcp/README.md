@@ -48,14 +48,10 @@ Without `.dev.vars`, `wrangler dev` uses the live `https://lazywinadmin.com/api/
 1. Merge the PR and wait for pages.yml so `https://lazywinadmin.com/api/posts.json` returns 200.
 2. Then:
    ```bash
-   cd mcp
-   npm install
-   npx wrangler login      # opens the browser; sign in to the Cloudflare account that owns lazywinadmin.com
-   npx wrangler deploy     # publishes to https://lazywinadmin-blog-mcp.<your-subdomain>.workers.dev
+   cd mcp && npm install && npx wrangler login && npx wrangler deploy
    ```
-3. Optional custom domain: uncomment the `routes` line in `wrangler.toml`
-   (`mcp.lazywinadmin.com`, `custom_domain = true`) and run `npx wrangler deploy` again. Wrangler creates the DNS record and certificate, since the zone is already on Cloudflare.
-4. Check it: `npx @modelcontextprotocol/inspector --cli https://mcp.lazywinadmin.com/mcp --transport http --method tools/list`
+   `npx wrangler login` opens the browser; sign in to the Cloudflare account that owns lazywinadmin.com. `npx wrangler deploy` publishes the Worker and attaches the custom domain `mcp.lazywinadmin.com` (`[[routes]]` with `custom_domain = true` in `wrangler.toml`). Wrangler creates the DNS record and certificate, since the zone is already on Cloudflare.
+3. Check it: `npx @modelcontextprotocol/inspector --cli https://mcp.lazywinadmin.com/mcp --transport http --method tools/list`
 
 The endpoint is `https://<host>/mcp`. `GET /` returns a short text banner.
 

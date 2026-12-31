@@ -50,6 +50,7 @@ Most of my public projects are on [GitHub](https://github.com/lazywinadmin). A s
 - GitHub: [lazywinadmin](https://github.com/lazywinadmin)
 - X: [@lazywinadmin](https://x.com/lazywinadmin)
 - RSS: [/feed.xml](/feed.xml)
+- MCP: [https://mcp.lazywinadmin.com/mcp](https://mcp.lazywinadmin.com/mcp) — read-only server that searches and reads posts
 
 ## Corrections and contributions
 
