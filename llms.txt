@@ -16,6 +16,10 @@ About: Blog by François-Xavier Cat covering PowerShell, Azure, Terraform, DevOp
 - [Scripts and projects]({{ '/p/scripts.html' | absolute_url }}): PowerShell scripts and open-source projects
 - [Archive]({{ '/archive.html' | absolute_url }}): All posts by date
 
+## MCP
+
+- [MCP server](https://mcp.lazywinadmin.com/mcp): Read-only Model Context Protocol endpoint that searches and reads blog posts
+
 ## Posts
 {% for post in site.posts %}{% assign t = post.title | strip_html | strip_newlines | replace: '[', '(' | replace: ']', ')' | strip %}{% assign e = post.excerpt | strip_html | strip_newlines | replace: '[', '(' | replace: ']', ')' | normalize_whitespace | truncate: 160 %}
 - [{{ t }}]({{ post.url | absolute_url }}){% if e != "" %}: {{ e }}{% endif %}{% endfor %}

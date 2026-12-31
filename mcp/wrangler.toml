@@ -9,5 +9,8 @@ INDEX_URL = "https://lazywinadmin.com/api/posts.json"
 # Seconds to keep the index in memory / edge cache.
 INDEX_TTL = "600"
 
-# Optional custom domain (uncomment after the zone is on Cloudflare - it is):
-# routes = [{ pattern = "mcp.lazywinadmin.com", custom_domain = true }]
+# Custom domain on the lazywinadmin.com zone (already on Cloudflare).
+# Wrangler creates the DNS record and certificate on `wrangler deploy`.
+[[routes]]
+pattern = "mcp.lazywinadmin.com"
+custom_domain = true
