@@ -146,6 +146,7 @@ author:
 
 # Site Footer
 footer:
+  since: "2010"
   links:
     - label: "X"
       icon: "fab fa-fw fa-x-twitter"

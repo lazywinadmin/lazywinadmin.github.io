@@ -5,6 +5,8 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch: {}
+  schedule:
+    - cron: "15 0 1 1 *" # January 1, 00:15 UTC; GitHub runs scheduled workflows on the default branch (master)
   # cv-pdf commits "Update CV PDF [skip ci]" with GITHUB_TOKEN, which never
   # triggers other workflows, so redeploy when cv-pdf finishes on master.
   workflow_run:
