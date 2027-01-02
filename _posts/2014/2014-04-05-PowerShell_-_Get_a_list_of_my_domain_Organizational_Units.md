@@ -1,6 +1,8 @@
 ---
 layout: single
 title: PowerShell - Get a list of my domain Organizational Units
+seo_title: "Get-ADOrganizationalUnit: List and Filter OUs with PowerShell"
+description: "Use Get-ADOrganizationalUnit to list every OU in Active Directory, filter OUs by name, and get the users and computers inside an OU, or use ADSI without the AD module."
 excerpt: This article shows how to list organization unit in your Active Directory using the AD Module and ADSI
 permalink: /2014/04/powershell-get-list-of-my-domain.html
 tags:
@@ -13,17 +15,41 @@ comments: true
 toc: true
 toc_label: "Table of Content"
 classes: wide
+last_modified_at: 2027-01-02
 ---
 
 <a href="{{ site.url }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/1396679449_active_directory__771843079__-128x128.png" imageanchor="1" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;"><img alt="1396679449 active directory" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/20140405_PowerShell_-_Get_a_list_of_my_domain_Organizational_Units/1396679449_active_directory__771843079__-128x128.png" width="128" height="128" /></a>Quick post, last week my coworker <a href="http://www.virtualizemydc.ca/" target="_blank">Andrey</a> needed to list all the Organization Units in the domain by Canonical Name. I thought sharing the PowerShell One-Liner magic could save time to some people out there.
 
 In the following examples two methods to retrieve the information using<b>Active Directory</b> and <b>ADSI/NET</b>.
 
+**Update 2027/01:** The cmdlet name is `Get-ADOrganizationalUnit`. Quick start (placeholder names):
+
+```powershell
+# List every OU
+Get-ADOrganizationalUnit -Filter *
+
+# Filter OUs by name
+Get-ADOrganizationalUnit -Filter 'Name -like "Servers*"'
+
+# Get one OU by distinguished name
+Get-ADOrganizationalUnit -Identity 'OU=Servers,DC=contoso,DC=com'
+
+# List objects directly inside an OU
+$ou = 'OU=Servers,DC=contoso,DC=com'
+Get-ADObject -SearchBase $ou -SearchScope OneLevel -Filter *
+
+# Users and computers in that OU (SearchScope defaults to Subtree, so nested OUs are included)
+Get-ADUser -Filter * -SearchBase $ou
+Get-ADComputer -Filter * -SearchBase $ou
+```
+
+If you need to move computer objects between OUs, see [Move Computers Object between two organizational units (OU) - What are the permissions required ?](/2012/12/move-computers-object-between-two.html). If the Active Directory module is not available, the ADSI sample later in this post lists OU canonical names without that module. The samples below are the original 2014 notes; I also corrected a missing space in `-Properties CanonicalName` on the `Get-ADObject` line.
+
 ## Active Directory Module
 
 I found two ways to get this information using this module
 
-* `Get-ADOrganizationUnit`
+* `Get-ADOrganizationalUnit`
 * `Get-ADObject`
 
 First we need to verify if the module is loaded and then search for Cmdlet that could meet our needs.
@@ -152,7 +178,7 @@ Get-ADObject -Filter { ObjectClass -eq 'organizationalunit' }
 
 ```powershell
 # Get Organizational Unit objects
-Get-ADObject -Filter { ObjectClass -eq 'organizationalunit' } -PropertiesCanonicalName | Select-Object -Property CanonicalName
+Get-ADObject -Filter { ObjectClass -eq 'organizationalunit' } -Properties CanonicalName | Select-Object -Property CanonicalName
 ```
 
 **Output:**
