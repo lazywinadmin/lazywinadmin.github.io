@@ -1,8 +1,8 @@
 ---
-description: "The netstat command line utility displays protocol statistics and current TCP/IP network connections."
+description: "Find which process is listening on a TCP or UDP port with PowerShell, using Get-NetTCPConnection and Get-Process or the original netstat method."
 layout: single
 title: PowerShell - How to find running processes and their port number
-seo_title: "PowerShell: Find Running Processes and Their Port Number"
+seo_title: "PowerShell: Find Which Process Is Using a Port"
 excerpt: 
 permalink: /2011/02/how-to-find-running-processes-and-their.html
 tags:
@@ -10,7 +10,38 @@ tags:
 - powershell
 published: true
 comments: true
+last_modified_at: 2027-01-02
 ---
+{% capture portprocessupdate %}
+**Update 2027/01:** On Windows, `Get-NetTCPConnection` and `Get-NetUDPEndpoint` from the NetTCPIP module return TCP connections and UDP endpoints as objects, so you can filter by port without parsing `netstat` text. `Get-NetTCPConnection -LocalPort` returns connections for that local port. Each connection has an `OwningProcess` property with the PID of the owning process; pass that PID to `Get-Process -Id`. `Get-NetUDPEndpoint -LocalPort` lists UDP endpoints on that local port. The original `netstat` walkthrough below is unchanged. The `Get-NetworkStatistics` function is unchanged except that `New-ObjectPSObject` is corrected to `New-Object -TypeName PSObject`. To parse `netstat` output into objects, see [PowerShell - Parse this - NetStat.exe](/2014/08/powershell-parse-this-netstatexe.html).
+{% endcapture %}
+{{ portprocessupdate }}{: .notice--info}
+
+Find which process is using TCP port 80:
+
+```powershell
+Get-NetTCPConnection -LocalPort 80 | ForEach-Object { Get-Process -Id $_.OwningProcess }
+```
+
+To list TCP sockets listening on port 80:
+
+```powershell
+Get-NetTCPConnection -LocalPort 80 -State Listen
+```
+
+A copyable view of local port 80, including the owning PID:
+
+```powershell
+Get-NetTCPConnection -LocalPort 80 |
+    Select-Object LocalAddress, LocalPort, RemoteAddress, RemotePort, State, OwningProcess
+```
+
+UDP endpoints on local port 53:
+
+```powershell
+Get-NetUDPEndpoint -LocalPort 53
+```
+
 The *netstat* command line utility displays protocol statistics and current TCP/IP network connections. If we want to display the associated process identifier (PID) of each process we add the `-o` parameter.
 
 ![Command prompt output of netstat -ano listing active TCP connections with their PIDs]({{ site.url }}/images/2011/20110215_How_to_find_running_processes_and_their_port_number/image_thumb_2576CA4D__161054948__-720x365.png){: .align-center loading="lazy" width="720" height="365"}
@@ -65,7 +96,7 @@ function Get-NetworkStatistics
  $remotePort = $item[2].split(':')[-1]
  }
 
-New-ObjectPSObject -Property @{
+New-Object -TypeName PSObject -Property @{
  PID = $item[-1]
  ProcessName = (Get-Process -Id $item[-1] -ErrorAction SilentlyContinue).Name
  Protocol = $item[0]
