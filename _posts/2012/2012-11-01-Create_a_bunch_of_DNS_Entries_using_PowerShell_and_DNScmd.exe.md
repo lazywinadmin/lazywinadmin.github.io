@@ -14,6 +14,7 @@ comments: true
 last_modified_at: 2027-01-02
 ---
 <a href="{{ site.url }}/images/2012/20121101_Create_a_bunch_of_DNS_Entries_using_PowerShell_and_DNScmd.exe/DNS__367348001__-450x361.jpg" imageanchor="1" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;"><img alt="DNS" loading="lazy" decoding="async" border="0" height="160" src="{{ site.url }}/images/2012/20121101_Create_a_bunch_of_DNS_Entries_using_PowerShell_and_DNScmd.exe/DNS__1762928334__-200x160.jpg" width="200" /></a>
+<div style="clear: both;"></div>
 {% capture dnsupdate %}
 **Update 2027/01: Add DNS records with the DnsServer module**
 The `dnscmd.exe` samples below are unchanged. Current [dnscmd](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dnscmd) documentation lists `/recordadd` as `dnscmd [<servername>] /recordadd <zonename> <nodename> <rrtype> <rrdata>`. To add an A record and its PTR together with PowerShell, use [`Add-DnsServerResourceRecordA`](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecorda) `-CreatePtr`. The DNS server creates the matching PTR when the reverse lookup zone exists on that server.
