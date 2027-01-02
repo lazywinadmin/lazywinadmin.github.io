@@ -1,8 +1,8 @@
 ---
 layout: single
 title: Create a bunch of DNS Entries using PowerShell and DNScmd.exe
-description: "How to create many DNS A and PTR records at once from a CSV using PowerShell and dnscmd.exe, with an update showing how to add them to multiple zones."
-seo_title: "PowerShell: Create DNS Entries in Bulk with DNSCmd.exe"
+description: "Add DNS A and PTR records with PowerShell using Add-DnsServerResourceRecordA, one at a time or from a CSV, plus the original dnscmd.exe bulk steps."
+seo_title: "PowerShell: Add DNS Records (A and PTR) Individually or from CSV"
 excerpt: 
 permalink: /2012/10/create-dns-entries-using-powershell-and.html
 tags:
@@ -11,8 +11,49 @@ tags:
 - powershell
 published: true
 comments: true
+last_modified_at: 2027-01-02
 ---
 <a href="{{ site.url }}/images/2012/20121101_Create_a_bunch_of_DNS_Entries_using_PowerShell_and_DNScmd.exe/DNS__367348001__-450x361.jpg" imageanchor="1" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;"><img alt="DNS" loading="lazy" decoding="async" border="0" height="160" src="{{ site.url }}/images/2012/20121101_Create_a_bunch_of_DNS_Entries_using_PowerShell_and_DNScmd.exe/DNS__1762928334__-200x160.jpg" width="200" /></a>
+{% capture dnsupdate %}
+**Update 2027/01: Add DNS records with the DnsServer module**
+The `dnscmd.exe` samples below are unchanged. Current [dnscmd](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/dnscmd) documentation lists `/recordadd` as `dnscmd [<servername>] /recordadd <zonename> <nodename> <rrtype> <rrdata>`. To add an A record and its PTR together with PowerShell, use [`Add-DnsServerResourceRecordA`](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecorda) `-CreatePtr`. The DNS server creates the matching PTR when the reverse lookup zone exists on that server.
+{% endcapture %}
+{{dnsupdate}}{: .notice--info}
+
+The [DnsServer module](https://learn.microsoft.com/en-us/powershell/module/dnsserver/) is included with the DNS Server role, or with the DNS Server Tools from RSAT. On Windows Server:
+
+```powershell
+Install-WindowsFeature -Name RSAT-DNS-Server
+```
+
+On Windows 10 or Windows 11:
+
+```powershell
+Add-WindowsCapability -Online -Name Rsat.Dns.Tools~~~~0.0.1.0
+```
+
+Microsoft lists the DnsServer module as [natively compatible with PowerShell 7](https://learn.microsoft.com/en-us/powershell/windows/module-compatibility?view=windowsserver2025-ps) on Windows Server 1809 or later with the DNS role or `RSAT-DNS-Server`, and on Windows 10 1809 or later with `Rsat.Dns.Tools`.
+
+Add one A record and the associated PTR:
+
+```powershell
+Add-DnsServerResourceRecordA -ComputerName dc01 -ZoneName contoso.com -Name server01 -IPv4Address 192.0.2.10 -CreatePtr
+```
+
+The CSV later in this post uses the columns `name`, `ip`, `type`, `zone`, and `dnsserver`. This loop uses that same file and handles A rows only:
+
+```powershell
+Import-CSV -Path "c:\DNSEntries.csv" |
+    Where-Object { $_.type -eq 'A' } |
+    ForEach-Object {
+        Add-DnsServerResourceRecordA -ComputerName $_.dnsserver -ZoneName $_.zone -Name $_.name -IPv4Address $_.IP -CreatePtr
+    }
+```
+
+Other record types have their own cmdlets. For example, [`Add-DnsServerResourceRecordAAAA`](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecordaaaa) adds an AAAA record (`-IPv6Address`, and `-CreatePtr` is available), and [`Add-DnsServerResourceRecordCName`](https://learn.microsoft.com/en-us/powershell/module/dnsserver/add-dnsserverresourcerecordcname) adds a CNAME (`-HostNameAlias`).
+
+The requirement line below originally named `RSAT-ADDS-Tools`. Those are the AD DS snap-ins and command-line tools. DNS Server Tools on Windows Server are `RSAT-DNS-Server`.
+
 > Update 2019/06/28: Add example to add the same entries to multiple zones.
 
 Today I needed to create approx. ~50 DNS A entries.
@@ -22,7 +63,7 @@ Lazy as i am... a quick search for PowerShell DNS module did return some interes
 
 So I decided to finally use `DNSCMD.exe` (<a href="https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2008-R2-and-2008/cc772069(v=ws.10)" target="_blank">full syntax on technet</a>) with powershell.
 
-**Requirement**: `DNSCmd.exe` is part of theDNS Server Tools and need to be installed prior to use it. On Windows server you can install it using `Add-WindowsFeature RSAT-ADDS-Tools`
+**Requirement**: `DNSCmd.exe` is part of the DNS Server Tools and needs to be installed prior to use it. On Windows Server you can install those tools with `Install-WindowsFeature -Name RSAT-DNS-Server`.
 
 Here is a quick syntax overview of the Dnscmd.exe that we will be using.
 
