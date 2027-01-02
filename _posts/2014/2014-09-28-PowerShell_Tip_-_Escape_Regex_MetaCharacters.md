@@ -1,5 +1,5 @@
 ---
-description: "Last week I worked on a Scorch PowerShell script that is looking for duplicate Incident Requests inside SCSM by checking new incoming request and existing…"
+description: "PowerShell escape character: use the backtick to escape $ in strings, and [regex]::Escape() when -match, -replace, or Select-String need a literal pattern."
 layout: single
 title: PowerShell Tip - Escape Regex MetaCharacters
 excerpt: 
@@ -10,6 +10,7 @@ tags:
 - regex
 published: true
 comments: true
+last_modified_at: 2027-01-02
 ---
 
 
@@ -65,3 +66,67 @@ If you look on <a href="http://msdn.microsoft.com/en-us/library/system.text.regu
 
 > <b><u>Regex.Escape Method </u></b>
 Escapes a minimal set of characters (\, *, +, ?, |, {, [, (,), ^, $,., #, and white space) by replacing them with their escape codes. This instructs the regular expression engine to interpret these characters literally rather than as metacharacters.
+
+{% capture escapeupdate %}
+**Update 2027/01:** Added the section below on PowerShell's backtick escape character versus `[regex]::Escape()`. The original examples above are unchanged.
+{% endcapture %}
+{{escapeupdate}}{: .notice--info}
+
+## Backtick vs [regex]::Escape()
+
+The backtick (`` ` ``) is PowerShell's escape character. In a double-quoted string it starts special sequences such as `` `n `` (newline) and `` `t `` (tab), and `` `$ `` stops `$` from expanding a variable. Escape sequences are interpreted only in double-quoted strings. To include a literal `$`, prefix it with a backtick in double quotes, or use single quotes.
+
+```powershell
+$i = 5
+"The value of `$i is $i."
+'The value of $i is $i.'
+"`$HOME"
+'$HOME'
+"Line1`nLine2"
+```
+
+Output from PowerShell 7.7.1:
+
+```powershell
+The value of $i is 5.
+The value of $i is $i.
+$HOME
+$HOME
+Line1
+Line2
+```
+
+`[regex]::Escape()` is for regex patterns, not ordinary strings. Use it with `-match`, `-replace`, `-split`, and `Select-String` when text must match literally. It prefixes regex metacharacters with a backslash. It does not stop PowerShell from expanding `$` in a double-quoted string.
+
+A backtick can put a literal `$` into a string, but that same `$` is still the regex end anchor if the string is used as a `-match` pattern. For a literal `$` in regex, use `\$` or `[regex]::Escape()`. Prefer single quotes for patterns that contain `$`.
+
+```powershell
+[regex]::Escape('Price: $5')
+'Price: $5' -match "Price: `$5"
+'Price: $5' -match [regex]::Escape('Price: $5')
+'Price: $5' -replace [regex]::Escape('$5'), 'USD 5'
+'a.b.c' -split [regex]::Escape('.')
+$pattern = [regex]::Escape('$5')
+(Select-String -InputObject 'Price: $5' -Pattern $pattern).Matches.Value
+```
+
+Output from PowerShell 7.7.1:
+
+```powershell
+Price:\ \$5
+False
+True
+Price: USD 5
+a
+b
+c
+$5
+```
+
+Common cases:
+
+- Literal `$` in a double-quoted string: `` "`$HOME" `` returns `$HOME`
+- Literal `$` with no expansion: `'$HOME'` returns `$HOME`
+- Newline or tab in a double-quoted string: `` "`n" `` or `` "`t" ``
+- Literal metacharacters in `-match`, `-replace`, `-split`, or `Select-String`: `[regex]::Escape($text)`
+- End-of-string anchor in a regex: leave `$` unescaped, and use single quotes so PowerShell does not treat `$` as a variable
