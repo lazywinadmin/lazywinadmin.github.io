@@ -46,19 +46,21 @@ The article I wrote at that time was focused on the second phase. I was still us
 {% endcapture %}
 {{ djoinodjupdate }}{: .notice--info}
 
-On a domain-joined machine, from an elevated prompt, with an account that has rights to join computers to the domain:
+On a domain-joined machine, from an elevated Command Prompt, with an account that has rights to join computers to the domain:
 
-```powershell
+```cmd
 djoin /provision /domain contoso.com /machine PC01 /savefile C:\odj.txt
 ```
 
 This creates the computer account and writes the provisioning file. Copy `C:\odj.txt` to the target. The provisioning file contains a machine account password and should be protected: treat it like a plaintext password.
 
-On the target computer, from an elevated prompt:
+On the target computer, from an elevated Command Prompt:
 
-```powershell
+```cmd
 djoin /requestODJ /loadfile C:\odj.txt /windowspath %SystemRoot% /localos
 ```
+
+In PowerShell, use `$env:SystemRoot` instead of `%SystemRoot%`.
 
 Restart the target to complete the join. `/localos` cannot be run on a domain controller.
 
