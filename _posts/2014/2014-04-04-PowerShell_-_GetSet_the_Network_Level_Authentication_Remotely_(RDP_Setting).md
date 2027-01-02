@@ -1,8 +1,8 @@
 ---
-description: "A few days ago I was in a training class out of the office with one of my work colleague. During the class he tried to connect to work using our Citrix (SRA)…"
+description: "Check, disable, or re-enable Network Level Authentication (NLA) for Remote Desktop on local or remote computers with PowerShell."
 layout: single
 title: PowerShell - Get/Set the Network Level Authentication Remotely (RDP Setting)
-seo_title: "PowerShell: Get/Set Network Level Authentication Remotely"
+seo_title: "Disable or Enable RDP Network Level Authentication (NLA) with PowerShell"
 excerpt: 
 permalink: /2014/04/powershell-getset-network-level.html
 tags:
@@ -13,7 +13,45 @@ tags:
 published: true
 comments: true
 toc: true
+last_modified_at: 2027-01-02
 ---
+
+## Check, disable, or enable NLA
+
+{% capture nlaquickstart202701 %}
+**Update 2027/01:** To check, disable, or re-enable Network Level Authentication (NLA) for Remote Desktop with PowerShell, query `Win32_TSGeneralSetting` in the `root\cimv2\terminalservices` namespace and read `UserAuthenticationRequired`. A value of `1` means user authentication is required at connection time; `0` means it is not. Call `SetUserAuthenticationRequired` with `0` to disable that requirement or `1` to enable it. See [Win32_TSGeneralSetting](https://learn.microsoft.com/en-us/windows/win32/termserv/win32-tsgeneralsetting) and [SetUserAuthenticationRequired](https://learn.microsoft.com/en-us/windows/win32/termserv/setuserauthenticationrequired-win32-tsgeneralsetting). The same CIM commands for a named computer are also shown later under [Using PowerShell One-Liners](#using-powershell-one-liners). NLA requires the connecting user to authenticate before a Remote Desktop session is established. If you disable NLA, re-enable it afterward.
+{% endcapture %}
+{{nlaquickstart202701}}{: .notice--info}
+
+On the local computer:
+
+```powershell
+# Check whether NLA is required (1 = enabled, 0 = disabled)
+$nla = Get-CimInstance -ClassName Win32_TSGeneralSetting -Namespace root\cimv2\terminalservices -Filter "TerminalName='RDP-tcp'"
+$nla.UserAuthenticationRequired
+
+# Disable NLA
+Invoke-CimMethod -InputObject $nla -MethodName SetUserAuthenticationRequired -Arguments @{ UserAuthenticationRequired = 0 }
+
+# Enable NLA
+Invoke-CimMethod -InputObject $nla -MethodName SetUserAuthenticationRequired -Arguments @{ UserAuthenticationRequired = 1 }
+```
+
+On a remote computer, add `-ComputerName`. Replace `PC01` with the target name:
+
+```powershell
+$ComputerName = "PC01"
+$nla = Get-CimInstance -ClassName Win32_TSGeneralSetting -Namespace root\cimv2\terminalservices -ComputerName $ComputerName -Filter "TerminalName='RDP-tcp'"
+
+# Check whether NLA is required (1 = enabled, 0 = disabled)
+$nla.UserAuthenticationRequired
+
+# Disable NLA
+Invoke-CimMethod -InputObject $nla -MethodName SetUserAuthenticationRequired -Arguments @{ UserAuthenticationRequired = 0 }
+
+# Enable NLA
+Invoke-CimMethod -InputObject $nla -MethodName SetUserAuthenticationRequired -Arguments @{ UserAuthenticationRequired = 1 }
+```
 
 <a href="{{ site.url }}/images/2014/PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/Network-Remote-Desktop-icon_1.png" imageanchor="1" style="clear: left; float: left; margin-bottom: 1em; margin-right: 1em;"><img alt="Network Remote Desktop icon (1)" loading="lazy" decoding="async" border="0" src="{{ site.url }}/images/2014/PowerShell_-_GetSet_the_Network_Level_Authentication_Remotely_(RDP_Setting)/Network-Remote-Desktop-icon_1-s1600.png" width="128" height="128" /></a>A few days ago I was in a training class out of the office with one of my work colleague. During the class he tried to connect to work using our Citrix (SRA) portal when he realized that his computer at work (freshly re-installed with Windows 8.1) was not allowing him to connect because of the Network Level Authentication.
 
