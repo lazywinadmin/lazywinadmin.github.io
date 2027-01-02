@@ -1,7 +1,8 @@
 ---
 layout: single
 title: Offline Domain Join using PowerShell and c#
-description: "How to do an Offline Domain Join with djoin.exe, rebuilding the djoin blob with PowerShell and C#, and how I implemented it with ConfigMgr."
+seo_title: "djoin.exe: Offline Domain Join with PowerShell and C#"
+description: "Offline domain join with djoin.exe: provision a computer account, apply the blob with djoin /requestODJ, then rebuild the blob with PowerShell and C#."
 excerpt: 
 permalink:
 tags:
@@ -24,7 +25,7 @@ gallery:
   - image_path: ''
     url: ''
     title: ''
-last_modified_at: 2020-07-09
+last_modified_at: 2027-01-02
 ---
 
 **Last update:** 2020/07/09 - High level diagram of the ConfigMgr implementation
@@ -37,6 +38,31 @@ What is the `djoin.exe` you may ask ? this is a tool provided by Microsoft that 
 The article I wrote at that time was focused on the second phase. I was still using djoin.exe for the first phase.
 
 ![ad offline domain join](/images/2020/2020-06-30-powershell-offline_domain_join_csharp/ad-offline_domain_join.png){: loading="lazy" decoding="async" width="905" height="567"}
+
+## Offline domain join with djoin.exe
+
+{% capture djoinodjupdate %}
+**Update 2027/01:** The two basic `djoin.exe` commands are below. The rest of this post is the original 2020 write-up. If you need to rebuild a djoin-compatible file from the blob, see [the 2016 post]({% post_url 2016/2016-07-01-Offline_Domain_Join_-_Recreating_the_Blob_file_using_PowerShell %}).
+{% endcapture %}
+{{ djoinodjupdate }}{: .notice--info}
+
+On a domain-joined machine, from an elevated Command Prompt, with an account that has rights to join computers to the domain:
+
+```cmd
+djoin /provision /domain contoso.com /machine PC01 /savefile C:\odj.txt
+```
+
+This creates the computer account and writes the provisioning file. Copy `C:\odj.txt` to the target. The provisioning file contains a machine account password and should be protected: treat it like a plaintext password.
+
+On the target computer, from an elevated Command Prompt:
+
+```cmd
+djoin /requestODJ /loadfile C:\odj.txt /windowspath %SystemRoot% /localos
+```
+
+In PowerShell, use `$env:SystemRoot` instead of `%SystemRoot%`.
+
+Restart the target to complete the join. `/localos` cannot be run on a domain controller.
 
 ## Not fast enough...
 
