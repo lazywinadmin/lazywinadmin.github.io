@@ -2,6 +2,8 @@
 layout: single
 classes: wide
 title: "PowerShell Tip: Parse a date inside a string"
+seo_title: "PowerShell ParseExact: Convert a Date String to DateTime"
+description: "Convert date strings to DateTime in PowerShell with [datetime]::ParseExact, handle several formats and cultures, and use TryParseExact to skip invalid dates."
 excerpt: "I was recently parsing a bunch of logs where the date and time were in a format that Get-Date couldn't interpret..."
 permalink:
 tags:
@@ -23,6 +25,7 @@ gallery:
     title: ''
 toc: true
 toc_label: "Table of content"
+last_modified_at: 2027-01-02
 ---
 
 _Tested on PowerShell Core 6.1.0 (Microsoft Windows 10.0.17763)_
@@ -132,3 +135,112 @@ Date                  Type Message
 Screenshot in action:
 
 ![Import-Csv of the log file piped to Select-Object with a calculated Date property using ParseExact, showing real dates such as 2018-10-02 1:44:01 PM](/images/2018/2018-10-13-PowerShellTip-DateTimeParsing/PowerShellTip-DateTimeParsing03.jpg){: .align-center loading="lazy" width="979" height="326"}
+
+## Update 2027/01
+
+{% capture parseexactupdate %}
+**Update 2027/01:** The samples above are unchanged. `[datetime]::ParseExact` throws when the string does not match the format. `[datetime]::TryParseExact` returns `$false` instead, so an invalid date can be skipped. The provider argument is the culture used to read the string: `$null` uses the current culture, and `[Globalization.CultureInfo]::InvariantCulture` keeps a fixed format that does not depend on the session culture. `yyyyMMddHHmmss` is a custom format string; the specifiers are listed in the [custom date and time format strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-date-and-time-format-strings) documentation. See also [`DateTime.ParseExact`](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.parseexact) and [`DateTime.TryParseExact`](https://learn.microsoft.com/en-us/dotnet/api/system.datetime.tryparseexact). The samples below were run on PowerShell 7.5.4.
+{% endcapture %}
+{{parseexactupdate}}{: .notice--info}
+
+Use the invariant culture when the format is fixed:
+
+```powershell
+$culture = [Globalization.CultureInfo]::InvariantCulture
+$parsed = [datetime]::ParseExact('20181010134412', 'yyyyMMddHHmmss', $culture)
+$parsed.ToString('yyyy-MM-dd HH:mm:ss', $culture)
+```
+
+Output:
+
+```text
+2018-10-10 13:44:12
+```
+
+`ParseExact` also accepts an array of formats. The string must match one of them exactly:
+
+```powershell
+$culture = [Globalization.CultureInfo]::InvariantCulture
+$styles = [Globalization.DateTimeStyles]::None
+$formats = [string[]]@(
+    'yyyyMMddHHmmss'
+    'yyyy-MM-dd HH:mm:ss'
+    'yyyy-MM-dd'
+)
+
+foreach ($value in '20181002134401', '2018-10-02 13:44:01', '2018-10-02') {
+    $parsed = [datetime]::ParseExact($value, $formats, $culture, $styles)
+    '{0} -> {1}' -f $value, $parsed.ToString('yyyy-MM-dd HH:mm:ss', $culture)
+}
+```
+
+Output:
+
+```text
+20181002134401 -> 2018-10-02 13:44:01
+2018-10-02 13:44:01 -> 2018-10-02 13:44:01
+2018-10-02 -> 2018-10-02 00:00:00
+```
+
+Month names follow the culture you pass. `02 octobre 2018` parses with the French (`fr-FR`) culture:
+
+```powershell
+$culture = [Globalization.CultureInfo]::InvariantCulture
+$fr = [Globalization.CultureInfo]::GetCultureInfo('fr-FR')
+[datetime]::ParseExact('02 octobre 2018', 'dd MMMM yyyy', $fr).ToString('yyyy-MM-dd', $culture)
+```
+
+Output:
+
+```text
+2018-10-02
+```
+
+The same string does not match `dd MMMM yyyy` with the invariant culture:
+
+```powershell
+$culture = [Globalization.CultureInfo]::InvariantCulture
+try {
+    [datetime]::ParseExact('02 octobre 2018', 'dd MMMM yyyy', $culture)
+}
+catch {
+    $_.Exception.InnerException.Message
+}
+```
+
+Output:
+
+```text
+String '02 octobre 2018' was not recognized as a valid DateTime.
+```
+
+`TryParseExact` returns `$false` instead of throwing, which is useful when some log lines have an invalid date:
+
+```powershell
+$culture = [Globalization.CultureInfo]::InvariantCulture
+$styles = [Globalization.DateTimeStyles]::None
+$formats = [string[]]@(
+    'yyyyMMddHHmmss'
+    'yyyy-MM-dd HH:mm:ss'
+    'yyyy-MM-dd'
+)
+
+foreach ($value in '20181002134401', '2018-10-02 13:44:01', 'not-a-date', '2018-10-02') {
+    $parsed = [datetime]::MinValue
+    if ([datetime]::TryParseExact($value, $formats, $culture, $styles, [ref]$parsed)) {
+        'parsed {0} -> {1}' -f $value, $parsed.ToString('yyyy-MM-dd HH:mm:ss', $culture)
+    }
+    else {
+        'skipped {0}' -f $value
+    }
+}
+```
+
+Output:
+
+```text
+parsed 20181002134401 -> 2018-10-02 13:44:01
+parsed 2018-10-02 13:44:01 -> 2018-10-02 13:44:01
+skipped not-a-date
+parsed 2018-10-02 -> 2018-10-02 00:00:00
+```
